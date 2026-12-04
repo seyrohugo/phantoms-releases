@@ -87,6 +87,21 @@ function parseConds(str) {
   return out;
 }
 
+// Objet réellement obtenable par un joueur ?
+//  - jamais : objets MJ, objets réservés à un personnage (PN) ou à un compte d'administration (PX)
+//  - équipement « classique » sans aucune source connue (craft, drop, quête, succès, chasse) : objets d'événements passés, d'entraînement…
+//  - Dofus, trophées, Prysmaradites, familiers et montures sont gardés : leurs quêtes / élevages ne sont pas toujours reliés dans DofusDB
+const ALWAYS_KEEP = new Set([23, 151, 217, 18, 121, 331, 332, 333]);
+function obtainable(it, typeId) {
+  const name = fr(it.name);
+  if (/\(MJ\)/.test(name)) return false;
+  if (/(^|[&|(])\s*P[NX]\s*[=~!]/.test(it.criterions || '')) return false;
+  if (ALWAYS_KEEP.has(typeId)) return true;
+  const has = (a) => Array.isArray(a) && a.length > 0;
+  return !!(it.hasRecipe || has(it.recipeIds) || has(it.dropMonsterIds) || has(it.dropTemporisMonsterIds) || has(it.questsThatReward) ||
+    has(it.achievementsThatReward) || has(it.dropSubAreaIds) || it.legendaryTreasureHuntThatReward);
+}
+
 function effectStats(effects) {
   const stats = {};
   for (const e of effects || []) {
@@ -121,7 +136,7 @@ async function main() {
   for (const tid of wanted) {
     const list = await all('/items', 'typeId=' + tid);
     for (const it of list) {
-      if (/\(MJ\)/.test(fr(it.name))) continue; // objets de maître du jeu, introuvables
+      if (!obtainable(it, tid)) continue;
       items.push({
         id: it.id, name: fr(it.name), level: it.level || 1, type: typeSlot[tid],
         typeName: fr((types.find((t) => t.id === tid) || {}).name),
@@ -196,4 +211,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch((e) => { console.error('ÉCHEC :', e.message); process.exit(1); });
-module.exports = { slotOfType, parseConds, effectStats, EFFECT, TYPE_SLOT };
+module.exports = { slotOfType, parseConds, effectStats, obtainable, EFFECT, TYPE_SLOT };
