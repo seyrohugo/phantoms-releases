@@ -80,16 +80,26 @@
       "tagline": "Stuffs optimisés par tranche de niveau",
       "description": "Choisis ta classe, tes éléments et tes tranches de niveau : deux propositions de stuff différentes, modifiables, puis l'atelier pour tout récupérer.",
       "author": "Seyro",
-      "version": "0.5.0",
-      "url": "https://github.com/seyrohugo/phantoms-releases/releases/download/stuff-v0.5.0/GenerateurStuff-0.5.0-win-x64.zip",
-      "sha512": "3ZJtkjqsG/iVp/O9H0Mg5nezrD1IeDoVHpa/yKVu/yBtim9fO6NEBVltWnPT0gSIlLk7LDuwaCl4QC6cmAJjOA==",
-      "size": 114943525,
+      "version": "0.6.0",
+      "url": "https://github.com/seyrohugo/phantoms-releases/releases/download/stuff-v0.6.0/GenerateurStuff-0.6.0-win-x64.zip",
+      "sha512": "MXpz77l1A34ethKuZTzW9YOkiRac8g6uYlTUbq9ax625DAgU/zlcuiSL8nIdKVKsGe75mNuuIuZnqNS7Mn480g==",
+      "size": 115463406,
       "exe": "GenerateurStuff.exe",
       "args": [],
       "process": "GenerateurStuff.exe",
       "detect": [],
       "data": "DofusDB",
       "notes": [
+        {
+          "version": "0.6.0",
+          "items": [
+            "Optimiser pour un sort précis et contre un monstre (ses résistances comptent)",
+            "Contextes Donjon, Farm, Koli 1v1, Koli 3v3, Percepteur ; importance des priorités de 1 à 5",
+            "Points de caractéristique calculés par niveau (paliers 1/2/3/4), stats et parchemins dans les propositions",
+            "Seuils obligatoires ou souhaités, objets légendaires et Prysmaradites au choix, filtres métiers et donjons faits",
+            "Exos PA / PM à glisser sur un autre objet, nouvelle scène des propositions, onglet Dégâts plus lisible"
+          ]
+        },
         {
           "version": "0.5.0",
           "items": [
@@ -157,6 +167,13 @@
     }
   ],
   "news": [
+    {
+      "category": "dofus",
+      "tag": "GÉNÉRATEUR DE STUFF 0.6",
+      "title": "Un stuff taillé pour ton sort et ton combat",
+      "text": "Optimise pour un sort et contre un monstre, choisis ton contexte (Koli, Percepteur…) et déplace tes exos à la souris.",
+      "app": "stuff"
+    },
     {
       "category": "dofus",
       "tag": "GÉNÉRATEUR DE STUFF 0.5",
