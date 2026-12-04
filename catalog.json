@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "launcher": {
-    "version": "1.0.0",
-    "setupUrl": "https://github.com/seyrohugo/phantoms-releases/releases/download/launcher-v1.0.0/PhantomLauncher-Setup-1.0.0.exe",
-    "sha512": "cKDQyemNwxXVcaHdyytImgoS3wEMl3m+xWNNaAKVp1XUcnkOh4J6bRLTE8u9As5e5xbjCbRfzeoj0pv3W0Tlvw==",
-    "notes": "Première version du Phantom Launcher."
+    "version": "1.0.1",
+    "setupUrl": "https://github.com/seyrohugo/phantoms-releases/releases/download/launcher-v1.0.1/PhantomLauncher-Setup-1.0.1.exe",
+    "sha512": "C43KESotpg94qG/LRloIPl5EAPKY0vfZwXUzGhxSUyTcl3gajaFlAMRBjXrAcRnwpgzdlv/z5Lzi1+ENYpUAAA==",
+    "notes": "Corrige l'installation des logiciels (erreur « Invalid package »)."
   },
   "categories": [
     {
