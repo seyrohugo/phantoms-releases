@@ -121,6 +121,7 @@ async function main() {
   for (const tid of wanted) {
     const list = await all('/items', 'typeId=' + tid);
     for (const it of list) {
+      if (/\(MJ\)/.test(fr(it.name))) continue; // objets de maître du jeu, introuvables
       items.push({
         id: it.id, name: fr(it.name), level: it.level || 1, type: typeSlot[tid],
         typeName: fr((types.find((t) => t.id === tid) || {}).name),
@@ -141,8 +142,8 @@ async function main() {
   const sets = {};
   for (const s of setsRaw) {
     const bonuses = {};
-    // DofusDB : effects = tableau indexé par nombre d'objets portés (0, 1, 2, …)
-    (s.effects || []).forEach((list, n) => { if (Array.isArray(list) && list.length) bonuses[n] = effectStats(list); });
+    // DofusDB : effects[i] = bonus pour i+1 objets portés (vérifié : Ventouse, 3 objets, index 1 et 2)
+    (s.effects || []).forEach((list, i) => { if (Array.isArray(list) && list.length) bonuses[i + 1] = effectStats(list); });
     sets[s.id] = { name: fr(s.name), bonuses };
   }
 
