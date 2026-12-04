@@ -36,10 +36,10 @@
       "tagline": "Guides de quêtes Dofus en overlay",
       "description": "Les guides de quêtes Dofus en overlay : parcours fusionnés, /travel en un clic, liste de courses et multicompte.",
       "author": "Seyro",
-      "version": "0.7.2",
-      "url": "https://github.com/seyrohugo/phantoms-releases/releases/download/phantoms-v0.7.2/Phantoms-0.7.2-win-x64.zip",
-      "sha512": "okqwsnvQhr0DCViZPrdSDiaeLKD92qUtDnp5HIQM1fw1wmwiYYChRytxdtmeDDRUmzjG9vHn6FZlhf/bzolJuA==",
-      "size": 115129247,
+      "version": "0.7.3",
+      "url": "https://github.com/seyrohugo/phantoms-releases/releases/download/phantoms-v0.7.3/Phantoms-0.7.3-win-x64.zip",
+      "sha512": "D0g3t5cxGNAtzkaEIv5wgrKsX9WYonBbED+YFLsA3oRApOwyZCAhgqX6Fuy15hSvmJn0mI9TkiHs9BY9R/vwaA==",
+      "size": 115130788,
       "exe": "Phantoms.exe",
       "args": [
         "--from-launcher"
@@ -50,6 +50,12 @@
       ],
       "data": "Tougli · DofusDB",
       "notes": [
+        {
+          "version": "0.7.3",
+          "items": [
+            "Le /travel valide tout seul la confirmation de Dofus (2e Entrée)"
+          ]
+        },
         {
           "version": "0.7.2",
           "items": [
@@ -90,6 +96,14 @@
       "detect": [],
       "data": "DofusDB",
       "notes": [
+        {
+          "version": "0.1.1",
+          "items": [
+            "Vraie base d'objets DofusDB : malus, conditions et résistances corrigés",
+            "Une seule Prysmaradite, dans l'emplacement Dofus de gauche",
+            "Points de caractéristiques du personnage pris en compte"
+          ]
+        },
         {
           "version": "0.1.0",
           "items": [
