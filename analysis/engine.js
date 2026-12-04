@@ -35,7 +35,7 @@
     dmgCrit: 6, critique: 10, dmgSorts: 22, dmgArmes: 14, dmgMelee: 14, dmgDistance: 14, prospection: 2, initiative: 0.08, sagesse: 2, po: 60
   };
 
-  const DMG_PRESETS = new Set(['degats', 'degres', 'pp', 'polyvalent', 'tank']);
+  const DMG_PRESETS = new Set(['degats', 'degres', 'pp', 'pou', 'polyvalent', 'tank']);
   const FOCUS_MULT = [0, 0.4, 0.7, 1, 1.6, 2.5];
   // anciens modes -> contextes
   const CONTEXT_ALIAS = { pvp: 'koli1', koli: 'koli3' };
@@ -55,6 +55,7 @@
       case 'trophees': off(0.8); def(0.6); break;
       case 'degres': off(dps ? 0.15 : 1); def(0.6); break;          // dégâts avec un minimum de résistances
       case 'pp': off(dps ? 0.15 : 1); def(0.25); w.prospection += 1.2; break; // dégâts + prospection (farm, drop)
+      case 'pou': off(dps ? 0.15 : 0.8); def(0.3); w.dmgPoussee = (w.dmgPoussee || 0) + 8; w.tacle += 1; break; // dommages de poussée
       case 'tank': off(dps ? 0.1 : 0.6); def(1.0); w.vitalite += 0.2; w.tacle += 2; break; // tank qui tape encore
       default: off(0.75); def(0.75); // polyvalent
     }
@@ -98,7 +99,7 @@
   // Effets spéciaux de Dofus que la base ne chiffre pas : estimation en % de dégâts par tour
   //  Abyssal : 1 PM ou 1 PA chaque tour selon le contact · Ocre : 2e PA si aucun dégât subi · Turquoise : +1 % de dommages finaux par critique (×10)
   //  Vulbis : +10 % de dommages si aucun dégât subi
-  const SPECIAL = { 'Dofus Abyssal': 0.04, 'Dofus Ocre': 0.04, 'Dofus Turquoise': 0.05, 'Dofus Vulbis': 0.05 };
+  const SPECIAL = { 'Dofus Abyssal': 0.07, 'Dofus Ocre': 0.05, 'Dofus Turquoise': 0.07, 'Dofus Vulbis': 0.05 };
   function totalStats(build, ctx) {
     const items = build.filter(Boolean);
     const t = addStats({}, ctx.base || {});
@@ -413,8 +414,9 @@
     if (!els.length) els = ['terre', 'feu', 'eau', 'air']; // tout en Puissance : points répartis sur les 4 éléments
     const per = Math.floor(5 * (level - 1) / els.length);
     const toStat = (pts) => { let v = 0, cost = 1; while (pts >= cost) { pts -= cost; v++; if (v % 100 === 0) cost = Math.min(4, cost + 1); } return v; };
-    const out = {};
-    for (const e of els) out[ELEMENTS[e].carac] = (out[ELEMENTS[e].carac] || 0) + toStat(per) + 100;
+    // 100 de parchemins dans chaque caractéristique (vitalité et sagesse comprises), comme sur un personnage niveau 200 classique
+    const out = { vitalite: 100, sagesse: 100, force: 100, intelligence: 100, chance: 100, agilite: 100 };
+    for (const e of els) out[ELEMENTS[e].carac] += toStat(per);
     return out;
   }
 
