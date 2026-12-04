@@ -95,11 +95,13 @@ function parseConds(str) {
 //  - équipement « classique » sans aucune source connue (craft, drop, quête, succès, chasse) : objets d'événements passés, d'entraînement…
 //  - Dofus, trophées, Prysmaradites, familiers et montures sont gardés : leurs quêtes / élevages ne sont pas toujours reliés dans DofusDB
 const ALWAYS_KEEP = new Set([23, 151, 217, 18, 121, 331, 332, 333]);
+// objets classiques du « low cost » gardés même si DofusDB ne relie pas leur source
+const KEEP_NAMES = new Set(['Gelano', 'Bouclier du Bûcheron']);
 function obtainable(it, typeId) {
   const name = fr(it.name);
   if (/\(MJ\)/.test(name)) return false;
   if (/(^|[&|(])\s*P[NX]\s*[=~!]/.test(it.criterions || '')) return false;
-  if (ALWAYS_KEEP.has(typeId)) return true;
+  if (ALWAYS_KEEP.has(typeId) || KEEP_NAMES.has(name)) return true;
   const has = (a) => Array.isArray(a) && a.length > 0;
   return !!(it.hasRecipe || has(it.recipeIds) || has(it.dropMonsterIds) || has(it.dropTemporisMonsterIds) || has(it.questsThatReward) ||
     has(it.achievementsThatReward) || has(it.dropSubAreaIds) || it.legendaryTreasureHuntThatReward);
@@ -193,7 +195,7 @@ async function main() {
   // Monstres qui lâchent ces ressources (pour « où les obtenir »)
   console.log('Monstres…');
   const drops = {};
-  const monsters = await all('/monsters', '$select[]=id&$select[]=name&$select[]=drops&$select[]=grades&$select[]=subareas');
+  const monsters = await all('/monsters', '$select[]=id&$select[]=name&$select[]=drops&$select[]=grades&$select[]=subareas&$select[]=race&$select[]=isBoss&$select[]=isMiniBoss&$select[]=gfxId');
   const mons = {};
   for (const m of monsters) {
     for (const d of m.drops || []) {
@@ -204,9 +206,54 @@ async function main() {
     }
   }
 
+  // ----- Adversaires pour le test de dégâts : monstres, boss, archis, avis de recherche, Poutchs (pas d'invocations ni de PNJ) -----
+  console.log('Familles de monstres…');
+  const races = {};
+  for (const r of await all('/monster-races', '$select[]=id&$select[]=name')) races[r.id] = fr(r.name);
+  const EXCLUDE_RACE = /Invocation|Gardes des cités|Prismes|quête d'alignement|événementiels|Grand Jeu|Lancer de dagues|Gladiatrool|Mémoire de blop|Course de larves|Paf le tofu|Mailloche|Maison Fantôme|Japan Expo/i;
+  const EL = ['Neutral', 'Earth', 'Fire', 'Water', 'Air']; // ordre : neutre, terre, feu, eau, air
+  const foes = [];
+  for (const m of monsters) {
+    const race = races[m.race] || '';
+    if (EXCLUDE_RACE.test(race)) continue;
+    const grades = (m.grades || []).map((g) => [g.level || 1, g.lifePoints || 0, EL.map((e) => g['reduction' + e] || 0), EL.map((e) => g['reduction' + e + 'Flat'] || 0)]);
+    if (!grades.length) continue;
+    foes.push({ id: m.id, name: fr(m.name), race, boss: m.isBoss ? 1 : m.isMiniBoss ? 2 : 0, gfx: m.gfxId || null, grades });
+  }
+  console.log(' ', foes.length, 'adversaires');
+
+  // ----- Sorts de chaque classe (dégâts par élément, normal et critique) -----
+  console.log('Sorts…');
+  const breeds = {};
+  for (const b of await all('/breeds', '$select[]=id&$select[]=shortName')) breeds[b.id] = fr(b.shortName);
+  const DMG = { 96: [3, 0], 97: [1, 0], 98: [4, 0], 99: [2, 0], 100: [0, 0], 91: [3, 1], 92: [1, 1], 93: [4, 1], 94: [2, 1], 95: [0, 1] }; // effet -> [élément, vol de vie]
+  const dmgOf = (list) => (list || []).filter((e) => DMG[e.effectId]).map((e) => [DMG[e.effectId][0], e.diceNum || 0, e.diceSide || e.diceNum || 0, DMG[e.effectId][1]]);
+  const spells = {};
+  for (const bid of Object.keys(breeds)) {
+    const variants = await all('/spell-variants', 'breedId=' + bid);
+    const list = [];
+    for (const v of variants) for (const sp of v.spells || []) list.push(sp);
+    const levelIds = list.flatMap((sp) => sp.spellLevels || []);
+    const levels = {};
+    for (let i = 0; i < levelIds.length; i += 40) {
+      const r = await get('/spell-levels?' + levelIds.slice(i, i + 40).map((x) => 'id[$in][]=' + x).join('&') + '&$limit=50');
+      for (const L of r.data || []) levels[L.id] = L;
+      await sleep(120);
+    }
+    spells[breeds[bid]] = list.map((sp) => ({
+      id: sp.id, name: fr(sp.name), icon: sp.iconId || null,
+      levels: (sp.spellLevels || []).map((id) => levels[id]).filter(Boolean).map((L) => ({
+        min: L.minPlayerLevel || 1, ap: L.apCost, r: [L.minRange, L.range], cc: L.criticalHitProbability || 0, turn: L.maxCastPerTurn || 0,
+        dmg: dmgOf(L.effects), crit: dmgOf(L.criticalEffect)
+      }))
+    })).filter((sp) => sp.levels.some((l) => l.dmg.length));
+    process.stdout.write('.');
+  }
+  console.log('');
+
   const out = {
-    meta: { version: 1, generatedAt: new Date().toISOString(), source: 'DofusDB (dofusdb.fr) — données du jeu Dofus © Ankama' },
-    items, sets, resources, drops, monsters: mons
+    meta: { version: 2, generatedAt: new Date().toISOString(), source: 'DofusDB (dofusdb.fr) — données du jeu Dofus © Ankama' },
+    items, sets, resources, drops, monsters: mons, foes, spells
   };
   const json = JSON.stringify(out);
   fs.writeFileSync(OUT, zlib.gzipSync(json, { level: 9 }));
