@@ -237,7 +237,8 @@ async function main() {
   for (const bid of Object.keys(breeds)) {
     const variants = await all('/spell-variants', 'breedId=' + bid);
     const list = [];
-    for (const v of variants) for (const sp of v.spells || []) list.push(sp);
+    // un sort et sa variante forment une paire : on ne peut en équiper qu'un des deux
+    for (const v of variants) for (const sp of v.spells || []) { sp._pair = v.id; list.push(sp); }
     const levelIds = list.flatMap((sp) => sp.spellLevels || []);
     const levels = {};
     for (let i = 0; i < levelIds.length; i += 40) {
@@ -246,7 +247,7 @@ async function main() {
       await sleep(120);
     }
     spells[breeds[bid]] = list.map((sp) => ({
-      id: sp.id, name: fr(sp.name), icon: sp.iconId || null,
+      id: sp.id, name: fr(sp.name), icon: sp.iconId || null, pair: sp._pair,
       levels: (sp.spellLevels || []).map((id) => levels[id]).filter(Boolean).map((L) => ({
         min: L.minPlayerLevel || 1, ap: L.apCost, r: [L.minRange, L.range], cc: L.criticalHitProbability || 0, turn: L.maxCastPerTurn || 0,
         dmg: dmgOf(L.effects), crit: dmgOf(L.criticalEffect), later: laterOf(L.effects)
