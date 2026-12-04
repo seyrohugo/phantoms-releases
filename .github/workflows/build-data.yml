@@ -1,0 +1,24 @@
+# Reconstruit la base d'objets chaque lundi et la publie dans la release « stuff-data »
+name: Base d'objets (générateur de stuff)
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Construire la base
+        run: node tools/build-data.js --out stuff-data.json.gz
+      - name: Publier
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view stuff-data >/dev/null 2>&1 || gh release create stuff-data --title "Base d'objets" --notes "Mise à jour automatique chaque semaine (source : DofusDB)."
+          gh release upload stuff-data stuff-data.json.gz --clobber
