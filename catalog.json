@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "launcher": {
+    "version": "1.0.0",
+    "setupUrl": "https://github.com/seyrohugo/phantoms-releases/releases/download/launcher-v1.0.0/PhantomLauncher-Setup-1.0.0.exe",
+    "sha512": "cKDQyemNwxXVcaHdyytImgoS3wEMl3m+xWNNaAKVp1XUcnkOh4J6bRLTE8u9As5e5xbjCbRfzeoj0pv3W0Tlvw==",
+    "notes": "Première version du Phantom Launcher."
+  },
+  "categories": [
+    {
+      "id": "dofus",
+      "name": "Dofus",
+      "color": "#38C6FF",
+      "light": "#8FD8FF"
+    },
+    {
+      "id": "outils",
+      "name": "Outils",
+      "color": "#4FE3C1",
+      "light": "#7FEBD3"
+    },
+    {
+      "id": "bots",
+      "name": "Bots",
+      "color": "#8B7CFF",
+      "light": "#B8ADFF"
+    }
+  ],
+  "featured": "phantoms",
+  "apps": [
+    {
+      "id": "phantoms",
+      "name": "Phantom's",
+      "letter": "P",
+      "category": "dofus",
+      "tagline": "Guides de quêtes Dofus en overlay",
+      "description": "Les guides de quêtes Dofus en overlay : parcours fusionnés, /travel en un clic, liste de courses et multicompte.",
+      "author": "Seyro",
+      "version": "0.7.2",
+      "url": "https://github.com/seyrohugo/phantoms-releases/releases/download/phantoms-v0.7.2/Phantoms-0.7.2-win-x64.zip",
+      "sha512": "okqwsnvQhr0DCViZPrdSDiaeLKD92qUtDnp5HIQM1fw1wmwiYYChRytxdtmeDDRUmzjG9vHn6FZlhf/bzolJuA==",
+      "size": 115129247,
+      "exe": "Phantoms.exe",
+      "args": [
+        "--from-launcher"
+      ],
+      "process": "Phantoms.exe",
+      "detect": [
+        "%LOCALAPPDATA%\\Programs\\Phantoms\\Phantoms.exe"
+      ],
+      "data": "Tougli · DofusDB",
+      "notes": [
+        {
+          "version": "0.7.2",
+          "items": [
+            "Lancement direct depuis le Phantom Launcher"
+          ]
+        },
+        {
+          "version": "0.7.1",
+          "items": [
+            "Mises à jour automatiques depuis GitHub",
+            "Nouveau design noir, bleu néon et doré"
+          ]
+        },
+        {
+          "version": "0.6",
+          "items": [
+            "Clic automatique calé sur le point du chat",
+            "Pas de /travel vers un autre monde, bouton « Tout cocher »"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stuff",
+      "name": "Générateur de stuff",
+      "letter": "S",
+      "category": "dofus",
+      "tagline": "Stuffs optimisés par tranche de niveau",
+      "description": "Choisis ta classe, tes éléments et tes tranches de niveau : deux propositions de stuff différentes, modifiables, puis l'atelier pour tout récupérer.",
+      "author": "Seyro",
+      "version": "0.1.1",
+      "url": "https://github.com/seyrohugo/phantoms-releases/releases/download/stuff-v0.1.1/GenerateurStuff-0.1.1-win-x64.zip",
+      "sha512": "/+OHjHLZAJ9rnlPDZ1jmJtl+GwKAxGIykcZehCRYtz++7vDu0q2AWHu/7dyqOb9rEcz6zH7jnFX1tYaYe0ub3w==",
+      "size": 114658695,
+      "exe": "GenerateurStuff.exe",
+      "args": [],
+      "process": "GenerateurStuff.exe",
+      "detect": [],
+      "data": "DofusDB",
+      "notes": [
+        {
+          "version": "0.1.0",
+          "items": [
+            "Tranches de niveau libres, 5 présélections, contraintes PA/PM et trophées",
+            "Deux propositions par tranche, modifiables emplacement par emplacement",
+            "Atelier : ressources, métiers et monstres, liste de courses à copier"
+          ]
+        }
+      ]
+    }
+  ],
+  "placeholders": [
+    {
+      "category": "outils"
+    },
+    {
+      "category": "bots"
+    }
+  ],
+  "news": [
+    {
+      "category": "dofus",
+      "tag": "GÉNÉRATEUR DE STUFF 0.1",
+      "title": "Le générateur de stuff arrive en test",
+      "text": "Deux propositions par tranche de niveau, puis l'atelier pour tout récupérer.",
+      "app": "stuff"
+    },
+    {
+      "category": "dofus",
+      "tag": "PHANTOM LAUNCHER 1.0",
+      "title": "Le launcher est arrivé",
+      "text": "Tous les logiciels au même endroit : installation, mises à jour et lancement en un clic.",
+      "app": "phantoms"
+    },
+    {
+      "category": "dofus",
+      "tag": "PHANTOM'S 0.7",
+      "title": "Nouveau design et mises à jour automatiques",
+      "text": "Noir, bleu néon et touches dorées.",
+      "app": "phantoms"
+    },
+    {
+      "category": "dofus",
+      "tag": "PHANTOM'S 0.6",
+      "title": "Le /travel se cale sur le point du chat",
+      "text": "Calibrage une seule fois, quelle que soit la taille de la barre.",
+      "app": "phantoms"
+    }
+  ]
+}
