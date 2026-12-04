@@ -18,12 +18,6 @@
       "name": "Outils",
       "color": "#4FE3C1",
       "light": "#7FEBD3"
-    },
-    {
-      "id": "bots",
-      "name": "Bots",
-      "color": "#8B7CFF",
-      "light": "#B8ADFF"
     }
   ],
   "featured": "phantoms",
@@ -118,9 +112,6 @@
   "placeholders": [
     {
       "category": "outils"
-    },
-    {
-      "category": "bots"
     }
   ],
   "news": [
