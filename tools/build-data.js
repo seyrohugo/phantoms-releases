@@ -227,7 +227,12 @@ async function main() {
   const breeds = {};
   for (const b of await all('/breeds', '$select[]=id&$select[]=shortName')) breeds[b.id] = fr(b.shortName);
   const DMG = { 96: [3, 0], 97: [1, 0], 98: [4, 0], 99: [2, 0], 100: [0, 0], 91: [3, 1], 92: [1, 1], 93: [4, 1], 94: [2, 1], 95: [0, 1] }; // effet -> [élément, vol de vie]
-  const dmgOf = (list) => (list || []).filter((e) => DMG[e.effectId]).map((e) => [DMG[e.effectId][0], e.diceNum || 0, e.diceSide || e.diceNum || 0, DMG[e.effectId][1]]);
+  // cibles d'une ligne : on écarte celles qui ne touchent que les invocations (J/j) ou que le lanceur (C/c)
+  const onEnemy = (e) => { const m = String(e.targetMask || 'A').split(',').map((x) => x.trim()[0]).filter(Boolean); return !m.length || m.some((x) => !'JjCc'.includes(x)); };
+  const line = (e) => [DMG[e.effectId][0], e.diceNum || 0, e.diceSide || e.diceNum || 0, DMG[e.effectId][1]];
+  // immédiats : sans retardement ni durée ; les autres (retardement, poison) sont gardés à part
+  const dmgOf = (list) => (list || []).filter((e) => DMG[e.effectId] && onEnemy(e) && !(e.delay > 0) && !(e.duration > 0)).map(line);
+  const laterOf = (list) => (list || []).filter((e) => DMG[e.effectId] && onEnemy(e) && (e.delay > 0 || e.duration > 0)).map(line);
   const spells = {};
   for (const bid of Object.keys(breeds)) {
     const variants = await all('/spell-variants', 'breedId=' + bid);
@@ -244,7 +249,7 @@ async function main() {
       id: sp.id, name: fr(sp.name), icon: sp.iconId || null,
       levels: (sp.spellLevels || []).map((id) => levels[id]).filter(Boolean).map((L) => ({
         min: L.minPlayerLevel || 1, ap: L.apCost, r: [L.minRange, L.range], cc: L.criticalHitProbability || 0, turn: L.maxCastPerTurn || 0,
-        dmg: dmgOf(L.effects), crit: dmgOf(L.criticalEffect)
+        dmg: dmgOf(L.effects), crit: dmgOf(L.criticalEffect), later: laterOf(L.effects)
       }))
     })).filter((sp) => sp.levels.some((l) => l.dmg.length));
     process.stdout.write('.');
