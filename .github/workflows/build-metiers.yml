@@ -1,0 +1,22 @@
+# Reconstruit la base de l'optimiseur de métiers chaque lundi (recettes à jour) et la publie avec la base d'objets
+name: Base des métiers
+on:
+  schedule:
+    - cron: '41 4 * * 1'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Construire la base des métiers
+        run: node tools/build-metiers.js --out metiers-data.json.gz
+      - name: Publier
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload stuff-data metiers-data.json.gz --clobber
