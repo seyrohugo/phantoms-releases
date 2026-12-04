@@ -68,11 +68,14 @@ pair(2800, 2801, 'dmgMelee'); pair(2804, 2805, 'dmgDistance'); pair(2808, 2809, 
 pair(2803, 2802, 'resMelee'); pair(2807, 2806, 'resDistance');
 
 // Conditions DofusDB : « CA>299&CI>249 », « CP<12|CM<6 ». Majuscules = caractéristique totale.
-// Les minuscules (base) et les autres codes (quête, alignement…) sont ignorés.
+// « pk » = bonus de panoplie actifs. Les autres minuscules (base) et codes (quête, alignement…) sont ignorés.
 const COND = { CP: 'pa', CM: 'pm', CV: 'vitalite', CS: 'force', CI: 'intelligence', CC: 'chance', CA: 'agilite', CW: 'sagesse' };
 function parseOne(part) {
   const m = /^\(?\s*([A-Za-z]{2})\s*([<>=!]{1,2})\s*(-?\d+)\s*\)?$/.exec(part.trim());
-  if (!m || !COND[m[1]]) return null;
+  if (!m) return null;
+  // « pk » : nombre de bonus de panoplie actifs (trophées de 3e génération : pk<2)
+  if (m[1] === 'pk' || m[1] === 'Pk') return { stat: 'setBonus', op: m[2], value: Number(m[3]) };
+  if (!COND[m[1]]) return null;
   return { stat: COND[m[1]], op: m[2], value: Number(m[3]) };
 }
 function parseConds(str) {
