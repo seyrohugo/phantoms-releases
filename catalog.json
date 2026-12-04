@@ -80,16 +80,22 @@
       "tagline": "Stuffs optimisés par tranche de niveau",
       "description": "Choisis ta classe, tes éléments et tes tranches de niveau : deux propositions de stuff différentes, modifiables, puis l'atelier pour tout récupérer.",
       "author": "Seyro",
-      "version": "0.4.0",
-      "url": "https://github.com/seyrohugo/phantoms-releases/releases/download/stuff-v0.4.0/GenerateurStuff-0.4.0-win-x64.zip",
-      "sha512": "zVyXuiBoAJfYMpZ23zmW725fNDsSgkCwruHfkJdSuaU3mNyudyHF8Qj6eCAgUoquhpY4Rc82+NWVH6r2+Oispw==",
-      "size": 114932736,
+      "version": "0.4.1",
+      "url": "https://github.com/seyrohugo/phantoms-releases/releases/download/stuff-v0.4.1/GenerateurStuff-0.4.1-win-x64.zip",
+      "sha512": "Q7bHO5RXtZ6onyKzpbShibkYaDmp596R8sJwLH0ADpnqel11xsCXP7S1d2SsHgY2eeFBWiQd7Fgu+amA9aMZ2A==",
+      "size": 114932832,
       "exe": "GenerateurStuff.exe",
       "args": [],
       "process": "GenerateurStuff.exe",
       "detect": [],
       "data": "DofusDB",
       "notes": [
+        {
+          "version": "0.4.1",
+          "items": [
+            "Plus de clignotement de la fenêtre quand on clique sur une classe ou un bouton"
+          ]
+        },
         {
           "version": "0.4.0",
           "items": [
