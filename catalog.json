@@ -80,16 +80,25 @@
       "tagline": "Stuffs optimisés par tranche de niveau",
       "description": "Choisis ta classe, tes éléments et tes tranches de niveau : deux propositions de stuff différentes, modifiables, puis l'atelier pour tout récupérer.",
       "author": "Seyro",
-      "version": "0.4.1",
-      "url": "https://github.com/seyrohugo/phantoms-releases/releases/download/stuff-v0.4.1/GenerateurStuff-0.4.1-win-x64.zip",
-      "sha512": "Q7bHO5RXtZ6onyKzpbShibkYaDmp596R8sJwLH0ADpnqel11xsCXP7S1d2SsHgY2eeFBWiQd7Fgu+amA9aMZ2A==",
-      "size": 114932832,
+      "version": "0.5.0",
+      "url": "https://github.com/seyrohugo/phantoms-releases/releases/download/stuff-v0.5.0/GenerateurStuff-0.5.0-win-x64.zip",
+      "sha512": "3ZJtkjqsG/iVp/O9H0Mg5nezrD1IeDoVHpa/yKVu/yBtim9fO6NEBVltWnPT0gSIlLk7LDuwaCl4QC6cmAJjOA==",
+      "size": 114943525,
       "exe": "GenerateurStuff.exe",
       "args": [],
       "process": "GenerateurStuff.exe",
       "detect": [],
       "data": "DofusDB",
       "notes": [
+        {
+          "version": "0.5.0",
+          "items": [
+            "Onglet Dégâts : tes sorts sur un Poutch, un Bouftou, un boss… (4 400 monstres, recherche, plusieurs cibles)",
+            "Preset Dégâts calculé sur les vrais dégâts de tes sorts (meilleur DPS)",
+            "Puissance, Critique, stats et parchemins, options low cost Gelano / Bouclier du Bûcheron",
+            "Mode PvP / Kolizéum pris en compte"
+          ]
+        },
         {
           "version": "0.4.1",
           "items": [
@@ -148,6 +157,13 @@
     }
   ],
   "news": [
+    {
+      "category": "dofus",
+      "tag": "GÉNÉRATEUR DE STUFF 0.5",
+      "title": "Teste tes dégâts sur les monstres",
+      "text": "Nouvel onglet Dégâts : tes sorts avec ton stuff, sur un Poutch ou n'importe quel boss.",
+      "app": "stuff"
+    },
     {
       "category": "dofus",
       "tag": "GÉNÉRATEUR DE STUFF 0.4",
