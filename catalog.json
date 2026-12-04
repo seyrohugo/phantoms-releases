@@ -159,6 +159,35 @@
           ]
         }
       ]
+    },
+    {
+      "id": "metiers",
+      "name": "Atelier des métiers",
+      "letter": "M",
+      "category": "dofus",
+      "tagline": "Monte tes métiers au moindre coût ou au plus vite",
+      "description": "Choisis un métier et ton niveau : le plan de montée recette par recette, la liste de courses (récolte, drops, crafts) et le classement des recettes. Recettes relues chaque semaine sur DofusDB.",
+      "author": "Seyro",
+      "version": "0.1.0",
+      "url": "https://github.com/seyrohugo/phantoms-releases/releases/download/metiers-v0.1.0/AtelierMetiers-0.1.0-win-x64.zip",
+      "sha512": "iQH1WW4Q56KFvCNBuBXvOB0hrrFIpiXwWciEpVqjge7p0d3agw4YuFBWhm9PXHaL/XHAeTU7kZNdZStX9epzCQ==",
+      "size": 115139122,
+      "exe": "AtelierMetiers.exe",
+      "args": [],
+      "process": "AtelierMetiers.exe",
+      "detect": [],
+      "data": "DofusDB",
+      "notes": [
+        {
+          "version": "0.1.0",
+          "items": [
+            "Plan de montée pour tous les métiers de récolte et d'artisanat",
+            "Mode « le moins coûteux » (temps de farm) ou « le plus rapide » (le moins de crafts)",
+            "Liste de courses : récolte, drops avec le meilleur monstre, crafts intermédiaires",
+            "Recettes à jour chaque semaine, bonus d'XP (Almanax, serveur Épique)"
+          ]
+        }
+      ]
     }
   ],
   "placeholders": [
@@ -167,6 +196,13 @@
     }
   ],
   "news": [
+    {
+      "category": "dofus",
+      "tag": "NOUVEAU",
+      "title": "Atelier des métiers",
+      "text": "Monte n'importe quel métier au moindre coût ou au plus vite, avec ta liste de courses.",
+      "app": "metiers"
+    },
     {
       "category": "dofus",
       "tag": "GÉNÉRATEUR DE STUFF 0.6",
