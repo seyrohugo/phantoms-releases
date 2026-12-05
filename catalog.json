@@ -70,6 +70,11 @@
             "Pas de /travel vers un autre monde, bouton « Tout cocher »"
           ]
         }
+      ],
+      "screenshots": [
+        "https://raw.githubusercontent.com/seyrohugo/phantoms-releases/main/screens/phantoms-1.jpg",
+        "https://raw.githubusercontent.com/seyrohugo/phantoms-releases/main/screens/phantoms-2.jpg",
+        "https://raw.githubusercontent.com/seyrohugo/phantoms-releases/main/screens/phantoms-3.jpg"
       ]
     },
     {
@@ -178,6 +183,11 @@
             "Atelier : ressources, métiers et monstres, liste de courses à copier"
           ]
         }
+      ],
+      "screenshots": [
+        "https://raw.githubusercontent.com/seyrohugo/phantoms-releases/main/screens/stuff-1.jpg",
+        "https://raw.githubusercontent.com/seyrohugo/phantoms-releases/main/screens/stuff-2.jpg",
+        "https://raw.githubusercontent.com/seyrohugo/phantoms-releases/main/screens/stuff-3.jpg"
       ]
     },
     {
@@ -207,6 +217,11 @@
             "Recettes à jour chaque semaine, bonus d'XP (Almanax, serveur Épique)"
           ]
         }
+      ],
+      "screenshots": [
+        "https://raw.githubusercontent.com/seyrohugo/phantoms-releases/main/screens/metiers-1.jpg",
+        "https://raw.githubusercontent.com/seyrohugo/phantoms-releases/main/screens/metiers-2.jpg",
+        "https://raw.githubusercontent.com/seyrohugo/phantoms-releases/main/screens/metiers-3.jpg"
       ]
     }
   ],
@@ -220,91 +235,104 @@
       "category": "outils",
       "tag": "LAUNCHER 1.0.3",
       "title": "Les profils arrivent",
-      "text": "Crée ton profil (pseudo et couleur) depuis l'avatar en bas à gauche : chacun garde ses propres favoris."
+      "text": "Crée ton profil (pseudo et couleur) depuis l'avatar en bas à gauche : chacun garde ses propres favoris.",
+      "date": "2026-12-04T21:57:07+01:00"
     },
     {
       "category": "dofus",
       "tag": "GÉNÉRATEUR DE STUFF 0.6.3",
       "title": "Stats conseillées et Dofus passifs",
       "text": "Le générateur propose les stats adaptées à ton build, plafonne les critiques utiles et compte les passifs des Dofus.",
-      "app": "stuff"
+      "app": "stuff",
+      "date": "2026-12-04T21:57:07+01:00"
     },
     {
       "category": "dofus",
       "tag": "GÉNÉRATEUR DE STUFF 0.6.1",
       "title": "Mix de panoplies et repères Huzounet",
       "text": "Combos de 2 à 4 objets de panoplie, combos de sorts, et ton stuff comparé à 1 901 stuffs publiés.",
-      "app": "stuff"
+      "app": "stuff",
+      "date": "2026-12-04T19:36:38+01:00"
     },
     {
       "category": "dofus",
       "tag": "NOUVEAU",
       "title": "Atelier des métiers",
       "text": "Monte n'importe quel métier au moindre coût ou au plus vite, avec ta liste de courses.",
-      "app": "metiers"
+      "app": "metiers",
+      "date": "2026-12-04T17:25:01+01:00"
     },
     {
       "category": "dofus",
       "tag": "GÉNÉRATEUR DE STUFF 0.6",
       "title": "Un stuff taillé pour ton sort et ton combat",
       "text": "Optimise pour un sort et contre un monstre, choisis ton contexte (Koli, Percepteur…) et déplace tes exos à la souris.",
-      "app": "stuff"
+      "app": "stuff",
+      "date": "2026-12-04T17:06:22+01:00"
     },
     {
       "category": "dofus",
       "tag": "GÉNÉRATEUR DE STUFF 0.5",
       "title": "Teste tes dégâts sur les monstres",
       "text": "Nouvel onglet Dégâts : tes sorts avec ton stuff, sur un Poutch ou n'importe quel boss.",
-      "app": "stuff"
+      "app": "stuff",
+      "date": "2026-12-04T14:41:01+01:00"
     },
     {
       "category": "dofus",
       "tag": "GÉNÉRATEUR DE STUFF 0.4",
       "title": "Le thème Krosmoz nocturne",
       "text": "Nuit étoilée, cadres dorés, décors et un panneau de stats complet.",
-      "app": "stuff"
+      "app": "stuff",
+      "date": "2026-12-04T12:09:45+01:00"
     },
     {
       "category": "dofus",
       "tag": "GÉNÉRATEUR DE STUFF 0.3",
       "title": "Nouveau thème Sauge du soir",
       "text": "Plus calme et plus lisible, avec les icônes de stats et la règle des trophées.",
-      "app": "stuff"
+      "app": "stuff",
+      "date": "2026-12-04T11:54:18+01:00"
     },
     {
       "category": "dofus",
       "tag": "GÉNÉRATEUR DE STUFF 0.2",
       "title": "Le générateur fait peau neuve",
       "text": "Personnage et équipements en images, priorités de stats, exos, verrous et comparaison avec ton stuff.",
-      "app": "stuff"
+      "app": "stuff",
+      "date": "2026-12-04T11:19:29+01:00"
     },
     {
       "category": "dofus",
       "tag": "GÉNÉRATEUR DE STUFF 0.1",
       "title": "Le générateur de stuff arrive en test",
       "text": "Deux propositions par tranche de niveau, puis l'atelier pour tout récupérer.",
-      "app": "stuff"
+      "app": "stuff",
+      "date": "2026-12-04T11:19:29+01:00"
     },
     {
       "category": "dofus",
       "tag": "PHANTOM LAUNCHER 1.0",
       "title": "Le launcher est arrivé",
       "text": "Tous les logiciels au même endroit : installation, mises à jour et lancement en un clic.",
-      "app": "phantoms"
+      "app": "phantoms",
+      "date": "2026-12-04T11:19:29+01:00"
     },
     {
       "category": "dofus",
       "tag": "PHANTOM'S 0.7",
       "title": "Nouveau design et mises à jour automatiques",
       "text": "Noir, bleu néon et touches dorées.",
-      "app": "phantoms"
+      "app": "phantoms",
+      "date": "2026-12-04T11:19:29+01:00"
     },
     {
       "category": "dofus",
       "tag": "PHANTOM'S 0.6",
       "title": "Le /travel se cale sur le point du chat",
       "text": "Calibrage une seule fois, quelle que soit la taille de la barre.",
-      "app": "phantoms"
+      "app": "phantoms",
+      "date": "2026-12-04T11:19:29+01:00"
     }
   ]
 }
